@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>RAYSPORT Customer Rim Catalogue</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    if(location.protocol === "http:" || location.protocol === "https:"){
+      const manifest = document.createElement("link");
+      manifest.rel = "manifest";
+      manifest.href = "manifest.json";
+      document.head.appendChild(manifest);
+    }
+  </script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <meta name="theme-color" content="#111111">
+</head>
+
+<body>
+
+  <header>
+    <div class="topHeaderRow">
+      <img src="logo.png" class="headerLogo" alt="RAYSPORT">
+      <button id="refreshAppButton" title="Refresh App">Refresh</button>
+    </div>
+
+    <div class="searchWrap">
+      <input type="text" id="search" placeholder="Search rim..." aria-label="Search catalogue" autocomplete="off">
+      <button id="clearSearchButton" type="button" aria-label="Clear search">X</button>
+    </div>
+
+    <div class="headerActionRow">
+      <div class="pcdMenu">
+        <button onclick="showCategory('4X100')">4X100</button>
+        <button onclick="showCategory('4X108')">4X108</button>
+        <button onclick="showCategory('4X114.3')">4X114.3</button>
+        <button onclick="showCategory('5X100')">5X100</button>
+        <button onclick="showCategory('5X108')">5X108</button>
+        <button onclick="showCategory('5X112')">5X112</button>
+        <button onclick="showCategory('5X113.1')">5X113.1</button>
+        <button onclick="showCategory('5X114.3')">5X114.3</button>
+        <button onclick="showCategory('5X120')">5X120</button>
+        <button onclick="showCategory('6X114.3')">6X114.3</button>
+        <button onclick="showCategory('6X139.7')">6X139.7</button>
+        <button onclick="showCategory('8X100/110')">8X100/110</button>
+        <button onclick="showCategory('8X100/114.3')">8X100/114.3</button>
+        <button onclick="showCategory('10X100/114.3')">10X100/114.3</button>
+        <button onclick="showCategory('12X135/139.7')">12X135/139.7</button>
+      </div>
+    </div>
+
+    <div class="categoryMenu">
+      <button onclick="showCategory('ALL')">ALL</button>
+      <button onclick="showCategory('RAYSPORT TYRE')">RAYSPORT TYRE</button>
+      <button onclick="showCategory('14')">14X</button>
+      <button onclick="showCategory('15X6.5')">15X6.5</button>
+      <button onclick="showCategory('15X7.0')">15X7 / 7.5 / 8</button>
+      <button onclick="showCategory('16X')">16X</button>
+      <button onclick="showCategory('17X')">17X</button>
+      <button onclick="showCategory('18X')">18X</button>
+      <button onclick="showCategory('19X')">19X</button>
+      <button onclick="showCategory('20X')">20X</button>
+      <button onclick="showCategory('4X4')">4X4</button>
+      <button onclick="showCategory('NEW ARRIVAL')">NEW ARRIVAL</button>
+      <button onclick="showCategory('FORGED')">FORGED</button>
+    </div>
+
+  </header>
+
+  <main id="productGrid" class="grid"></main>
+
+  <div id="photoViewer" class="hidden photoViewer">
+    <div class="photoViewerBox">
+      <button class="closeViewer" onclick="closePhotoViewer()">X</button>
+
+      <h3 id="viewerTitle">Front View</h3>
+      <div id="viewerProductDetails" class="viewerProductDetails"></div>
+      <img id="viewerImage" alt="" draggable="true">
+
+      <div class="viewerButtons">
+        <button onclick="prevPhoto()">Previous</button>
+        <button onclick="nextPhoto()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="products-data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
